@@ -2,7 +2,7 @@
 
 A Model Context Protocol (MCP) server that provides DevOps incident response knowledge and troubleshooting capabilities.
 
-This project lives in the [`devops-incident-mcp/`](devops-incident-mcp/) directory on this branch (`devops-incident-mcp-workshop`, part of [integrationninjas/mcp-quickstart](https://github.com/integrationninjas/mcp-quickstart)). All commands below assume you've `cd`'d into that directory first.
+This project lives in the [`devops-incident-mcp/`](devops-incident-mcp/) directory on this branch (`devops-incident-mcp-v2`, part of [integrationninjas/mcp-quickstart](https://github.com/integrationninjas/mcp-quickstart)). All commands below assume you've `cd`'d into that directory first.
 
 ## Features
 
@@ -82,7 +82,7 @@ Add the following to your `claude_desktop_config.json`:
 ## Project Structure
 
 ```
-mcp-quickstart/                              # repo root (this branch: devops-incident-mcp-workshop)
+mcp-quickstart/                              # repo root (this branch: devops-incident-mcp-v2)
 ├── README.md                                # you are here
 └── devops-incident-mcp/
     ├── src/
