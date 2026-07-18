@@ -11,6 +11,8 @@ Reference for working on this repository's Model Context Protocol server (`@mode
 
 `src/server.ts` is the only place registration happens: it builds one `McpServer`, loops over an `allRunbooks` array to `registerResource`, calls `registerTool` once per tool, then connects a `StdioServerTransport`. Tools live one-per-file under `src/tools/`, each exporting a single pure function `(service: string) => ResponseType`. Resources live one-per-file under `src/resources/`, each exporting a static `Runbook` object. See [CLAUDE.md](../../../CLAUDE.md) for the full architecture and diagrams — read it before making structural changes.
 
+Note: the project README lives at the repo root (`../../../../README.md`), one level above this `devops-incident-mcp/` directory, not inside it — this branch's root README *is* this project's docs.
+
 ## Adding a new tool
 
 Work through these steps in order; skipping the schema or docs step is the most common way this drifts.
@@ -30,7 +32,7 @@ Work through these steps in order; skipping the schema or docs step is the most 
    ```
    Keep every tool's response wrapped the same way — one `content` array with one `text` block containing pretty-printed JSON. Don't have some tools return raw strings and others return JSON; consistency here is what lets a client parse results predictably.
 6. **Match the mock-data pattern if no real backend exists yet**: a `Record<string, ResponseType>` keyed by lowercased service name, with a sensible default/fallback response for unknown keys — not a thrown error. Comment what a real implementation would call (a monitoring system, CI/CD API, alerting system, etc.), matching the existing style in `getServiceHealth.ts` / `getRecentDeployments.ts` / `getActiveAlerts.ts`.
-7. **Update docs in the same change**: add a row to the tools table in [README.md](../../../README.md), and update the architecture/diagram sections of [CLAUDE.md](../../../CLAUDE.md) if the new tool changes the picture (new external dependency, new data flow, etc.). A tool that exists in code but not in either doc is treated as incomplete work here.
+7. **Update docs in the same change**: add a row to the tools table in [README.md](../../../../README.md), and update the architecture/diagram sections of [CLAUDE.md](../../../CLAUDE.md) if the new tool changes the picture (new external dependency, new data flow, etc.). A tool that exists in code but not in either doc is treated as incomplete work here.
 
 ## Adding a new resource (runbook)
 
@@ -65,7 +67,7 @@ Work through these steps in order; skipping the schema or docs step is the most 
 
 Any change that adds, removes, or changes the shape of a tool or resource must update, in the same pass:
 
-- [README.md](../../../README.md) — tool/resource tables and usage examples.
+- [README.md](../../../../README.md) — tool/resource tables and usage examples.
 - [CLAUDE.md](../../../CLAUDE.md) — architecture description and Mermaid diagrams if the change affects the shape of the system (new external dependency, new component, changed request flow), not just a new leaf-level tool.
 
 Code and docs disagreeing is treated as a bug, not a nitpick.
