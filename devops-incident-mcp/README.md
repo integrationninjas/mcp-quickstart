@@ -19,6 +19,7 @@ A Model Context Protocol (MCP) server that provides DevOps incident response kno
 | `get_service_health` | Returns current operational health metrics for a service |
 | `get_recent_deployments` | Returns the most recent deployment details for a service |
 | `get_active_alerts` | Returns active monitoring alerts currently affecting a service |
+| `get_service_logs` | Returns recent log entries for a service |
 
 ## Prerequisites
 
@@ -79,7 +80,8 @@ devops-incident-mcp/
 │   ├── tools/
 │   │   ├── getServiceHealth.ts          # Service health tool
 │   │   ├── getRecentDeployments.ts      # Deployment history tool
-│   │   └── getActiveAlerts.ts           # Active alerts tool
+│   │   ├── getActiveAlerts.ts           # Active alerts tool
+│   │   └── getServiceLogs.ts            # Service logs tool
 │   └── resources/
 │       ├── paymentFailureRunbook.ts     # Payment failure runbook
 │       ├── highCpuRunbook.ts            # High CPU runbook
@@ -140,6 +142,24 @@ Response:
   "alerts": [
     { "severity": "critical", "message": "Error rate above threshold" },
     { "severity": "warning", "message": "Latency increased by 40%" }
+  ]
+}
+```
+
+### get_service_logs
+
+```json
+{ "service": "payments" }
+```
+
+Response:
+```json
+{
+  "service": "payments",
+  "logs": [
+    { "timestamp": "2026-07-17T10:42:03Z", "level": "error", "message": "Transaction timeout connecting to payment gateway" },
+    { "timestamp": "2026-07-17T10:41:58Z", "level": "warn", "message": "Database query latency exceeded 400ms" },
+    { "timestamp": "2026-07-17T10:40:12Z", "level": "error", "message": "Failed to process charge: gateway returned 503" }
   ]
 }
 ```

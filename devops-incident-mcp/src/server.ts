@@ -11,6 +11,7 @@ import { kubernetesPodCrashRunbook } from "./resources/kubernetesPodCrashRunbook
 import { getServiceHealth } from "./tools/getServiceHealth.js";
 import { getRecentDeployments } from "./tools/getRecentDeployments.js";
 import { getActiveAlerts } from "./tools/getActiveAlerts.js";
+import { getServiceLogs } from "./tools/getServiceLogs.js";
 
 // ---------------------------------------------------------------------------
 // Server setup
@@ -122,6 +123,32 @@ server.registerTool(
   },
   async ({ service }) => {
     const result = getActiveAlerts(service);
+    return {
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify(result, null, 2),
+        },
+      ],
+    };
+  }
+);
+
+server.registerTool(
+  "get_service_logs",
+  {
+    description:
+      "Returns recent log entries for a service, including timestamp, severity level, and message.",
+    inputSchema: {
+      service: z
+        .string()
+        .describe(
+          "The name of the service to retrieve recent logs for (e.g. payments, auth, api)"
+        ),
+    },
+  },
+  async ({ service }) => {
+    const result = getServiceLogs(service);
     return {
       content: [
         {
