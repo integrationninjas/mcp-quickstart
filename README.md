@@ -11,6 +11,7 @@ Each project lives in its own branch and can be explored independently.
 | Branch | Project | Description |
 |--------|---------|-------------|
 | [`devops-incident-mcp`](https://github.com/integrationninjas/mcp-quickstart/tree/devops-incident-mcp) | DevOps Incident Response MCP | MCP server exposing incident runbooks as resources and operational tools (service health, deployments, alerts) |
+| [`devops-incident-mcp-v2`](https://github.com/integrationninjas/mcp-quickstart/tree/devops-incident-mcp-v2) | DevOps Incident Response MCP (Claude Code workshop) | Adds a `get_service_logs` tool with tests, plus a Claude Code project setup (skill, sub-agents, hooks) built on top of the base project |
 
 ---
 
